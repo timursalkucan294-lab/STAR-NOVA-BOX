@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brawl News - Starr Nova Update</title>
+    <style>
+        /* Базовые стили: Чистый сплошной фон без кругов */
+        body {
+            background-color: #040510;
+            background-image: 
+                url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 800 800"%3E%3Cg fill-opacity="0.1" fill="%23fff"%3E%3Cpath d="M750 200c0 110.457-89.543 200-200 200s-200-89.543-200-200 89.543-200 200-200 200 89.543 200 200z"/%3E%3Cpath d="M400 400c0 110.457-89.543 200-200 200s-200-89.543-200-200 89.543-200 200-200 200 89.543 200 200z"/%3E%3Cpath d="M400 0c0 110.457-89.543 200-200 200S0 110.457 0 0 89.543-200 200-200 400-110.457 400 0z"/%3E%3Cpath d="M800 400c0 110.457-89.543 200-200 200s-200-89.543-200-200 89.543-200 200-200 200 89.543 200 200z"/%3E%3Cpath d="M800 0c0 110.457-89.543 200-200 200S400 110.457 400 0 489.543-200 600-200 800-110.457 800 0z"/%3E%3Cg%3E%3C/svg%3E');
+            color: #e2e8f0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: repeating-linear-gradient(90deg, rgba(131, 58, 180, 0.03), rgba(131, 58, 180, 0.03) 1px, transparent 1px, transparent 20px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Шапка */
+        header {
+            background: linear-gradient(180deg, #101420, #0a0e16);
+            border-bottom: 2px solid #2d3748;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.7), 0 0 20px rgba(131, 58, 180, 0.5);
+            background: linear-gradient(135deg, #ffd700, #ff00ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 30px;
+        }
+
+        /* Основная панель */
+        .main-content {
+            background: rgba(16, 20, 32, 0.9);
+            padding: 30px;
+            border-radius: 12px;
+            border: 2px solid #2d3748;
+            box-shadow: 0 0 20px rgba(131, 58, 180, 0.2);
+        }
+
+        .category {
+            color: #8b5cf6;
+            font-size: 14px;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 5px rgba(131, 58, 180, 0.5);
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-top: 0;
+            margin-bottom: 15px;
+            line-height: 1.2;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        .meta-info {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #2d3748;
+        }
+
+        .post-text {
+            line-height: 1.7;
+            font-size: 16px;
+            color: #cbd5e1;
+        }
+
+        /* Кнопка */
+        .action-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #1e3a8a, #833ab4);
+            color: #fff;
+            padding: 18px 40px;
+            font-weight: bold;
+            font-size: 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            margin: 30px 0;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(131, 58, 180, 0.6);
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(131, 58, 180, 0.9), 0 0 10px rgba(29, 78, 216, 0.8);
+        }
+
+        /* Боковая панель */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .widget {
+            background: rgba(16, 20, 32, 0.9);
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #2d3748;
+            box-shadow: 0 0 15px rgba(29, 78, 216, 0.15);
+        }
+
+        .widget-title {
+            font-size: 18px;
+            color: #fff;
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-left: 4px solid #833ab4;
+            padding-left: 10px;
+            text-shadow: 0 0 5px rgba(131, 58, 180, 0.5);
+        }
+
+        .news-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .news-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #2d3748;
+            font-size: 14px;
+            color: #94a3b8;
+        }
+        
+        .news-item:last-child {
+            border-bottom: none;
+        }
+
+        /* --- ВСПЛЫВАЮЩЕЕ ОКНО (MODAL) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(4, 5, 16, 0.85);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            background: #101420;
+            border: 2px solid #833ab4;
+            border-radius: 16px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 0 30px rgba(131, 58, 180, 0.4);
+            position: relative;
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: scale(1);
+        }
+
+        .modal-title {
+            font-size: 24px;
+            color: #fff;
+            margin-top: 0;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 8px rgba(131, 58, 180, 0.6);
+        }
+
+        .modal-subtitle {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            color: #8b5cf6;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .phone-input-container {
+            display: flex;
+            align-items: center;
+            background: #040510;
+            border: 1px solid #2d3748;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .phone-prefix {
+            padding: 12px 10px 12px 15px;
+            color: #8b5cf6;
+            font-size: 16px;
+            font-weight: bold;
+            user-select: none;
+            background: #090d1a;
+            border-right: 1px solid #2d3748;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        .form-input:focus {
+            outline: none;
+        }
+
+        .phone-input-container:focus-within, .form-input-code:focus {
+            border-color: #833ab4;
+            box-shadow: 0 0 8px rgba(131, 58, 180, 0.3);
+        }
+
+        .form-input-code {
+            width: 100%;
+            padding: 12px 15px;
+            background: #040510;
+            border: 1px solid #2d3748;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 18px;
+            box-sizing: border-box;
+            letter-spacing: 5px;
+            text-align: center;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #833ab4, #ff00ff);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 0, 255, 0.4);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px; right: 15px;
+            background: none;
+            border: none;
+            color: #64748b;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .close-btn:hover { color: #fff; }
+
+        .step {
+            display: none;
+        }
+        .step.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .container { grid-template-columns: 1fr; }
+            h1 { font-size: 28px; }
+            .modal-box { padding: 30px 20px; width: 90%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">BRAWL NEWS</div>
+    </header>
+
+    <div class="container">
+        <main class="main-content">
+            <div class="category">Brawl Stars</div>
+            <h1>Supercell раздаёт бесплатный ящик Starr Nova в Brawl Stars</h1>
+            
+            <div class="meta-info">
+                Автор: Bodello • Просмотров: 9023 • Дата: 27.05.2026
+            </div>
+
+            <div class="post-text">
+                <p>Компания Supercell в очередной раз радует сообщество ограниченным по времени бесплатным бонусом через свои официальные каналы. На этот раз игроки могут получить бесплатный ящик Starr Nova для Brawl Stars.</p>
+                
+                <p>В рамках этой акции у игроков появляется еще одна возможность разблокировать ценные награды, включая самого нового мифического бойца, скины различной редкости и важные ресурсы.</p>
+                
+                <center>
+                    <button class="action-btn" onclick="openModal()">ЗАБРАТЬ STARR NOVA BOX</button>
+                </center>
+
+                <p>Как и большинство подарков от Supercell, этот набор доступен только в течение ограниченного времени. Успейте активировать!</p>
+            </div>
+        </main>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h3 class="widget-title">Последние новости</h3>
+                <ul class="news-list">
+                    <li class="news-item">НОВЫЙ МИФИЧЕСКИЙ БОЕЦ ДЛЯ NOVA UPDATE</li>
+                    <li class="news-item">ДЕТАЛИ СЕЗОННОГО ПРОПУСКА STARR NOVA</li>
+                    <li class="news-item">ЭКСКЛЮЗИВНЫЕ СКИНЫ В МАГАЗИНЕ</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ВСПЛЫВАЮЩЕЕ ОКНО -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal-box">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <div class="modal-title">Регистрация в MAX</div>
+            
+            <!-- ШАГ 1: Ввод телефона -->
+            <div id="step1" class="step active">
+                <div class="modal-subtitle">Введите номер телефона, чтобы продолжить авторизацию</div>
+                <form onsubmit="nextStep(event)">
+                    <div class="form-group">
+                        <label for="phone">Номер телефона</label>
+                        <div class="phone-input-container">
+                            <span class="phone-prefix">+7</span>
+                            <input type="text" id="phone" class="form-input" placeholder="9991234567" maxlength="10" oninput="validatePhone(this)" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn">Продолжить</button>
+                </form>
+            </div>
+
+            <!-- ШАГ 2: Ввод кода подтверждения из MAX -->
+            <div id="step2" class="step">
+                <div class="modal-subtitle">Мы отправили код подтверждения в мессенджер <strong>MAX</strong></div>
+                <form onsubmit="finalSubmit(event)">
+                    <div class="form-group">
+                        <label for="smsCode">Код подтверждения MAX</label>
+                        <input type="text" id="smsCode" class="form-input-code" placeholder="0000" maxlength="4" oninput="validateCode(this)" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Подтвердить и забрать</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('registerModal');
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        let generatedCode = ""; 
+
+        function openModal() {
+            step1.classList.add('active');
+            step2.classList.remove('active');
+            document.getElementById('phone').value = '';
+            document.getElementById('smsCode').value = '';
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        window.onclick = function(event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        function validatePhone(input) {
+            input.value = input.value.replace(/[^0-9]/g, '');
+            if (input.value.length > 10) {
+                input.value = input.value.slice(0, 10);
+            }
+        }
+
+        function validateCode(input) {
+            input.value = input.value.replace(/[^0-9]/g, '');
+            if (input.value.length > 4) {
+                input.value = input.value.slice(0, 4);
+            }
+        }
+
+        function nextStep(event) {
+            event.preventDefault();
+            const phoneInput = document.getElementById('phone').value;
+            
+            if (phoneInput.length !== 10) {
+                alert('Номер должен состоять из 10 цифр!');
+                return;
+            }
+            
+            generatedCode = Math.floor(1000 + Math.random() * 9000).toString();
+            alert('Уведомление от приложения MAX: Ваш код подтверждения: ' + generatedCode);
+
+            step1.classList.remove('active');
+            step2.classList.add('active');
+        }
+
+        function finalSubmit(event) {
+            event.preventDefault();
+            const codeInput = document.getElementById('smsCode').value;
+
+            if (codeInput.length !== 4) {
+                alert('Код должен состоять из 4 цифр!');
+                return;
+            }
+
+            if (codeInput !== generatedCode) {
+                alert('Неверный код подтверждения! Попробуйте еще раз.');
+                return;
+            }
+
+            alert('Вы успешно подтвердили профиль через мессенджер MAX! Твой Starr Nova Box уже отправляется на игровой аккаунт.');
+            closeModal();
+        }
+    </script>
+
+</body>
+</html>
